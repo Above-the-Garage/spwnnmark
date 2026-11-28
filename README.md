@@ -3,10 +3,12 @@ Spwnnmark - use spwnn for benchmarking parallel machine performance
 Various Results (go.1.18.6 unless otherwise noted):
 ```
 aws c8i-96xlarge (Intel 2nd run)                            Elapsed time       1.052941535s; GOMAXPROCS 384 (go 1.24.4)
+aws c8g.48xlarge (Graviton4 - second run)                   Elapsed time       1.662373981s; GOMAXPROCS 192
 aws c8g.24xlarge (Graviton4)                                Elapsed time       4.170948890s; GOMAXPROCS 96
 aws c7g.16xlarge (Graviton3)                                Elapsed time       6.121933222s; GOMAXPROCS 64
 aws m7i-24large (Intel)                                     Elapsed time       6.966997985s; GOMAXPROCS 96
 aws r6i.32xlarge (Intel)                                    Elapsed time       7.193731471s; GOMAXPROCS 128
+aws c8g.48xlarge (Graviton4 - first run)                    Elapsed time       8.007079279s; GOMAXPROCS 192
 aws m7i.48xlarge (Intel)                                    Elapsed time       8.156488503s; GOMAXPROCS 192 (go 1.9.3)
 Intel i9-14900 KF (24 real cores + 8 fake HT cores)         Elapsed time       9.207274300s; GOMAXPROCS 32
 aws c8i-96xlarge (Intel 1st run)                            Elapsed time       9.970260764s; GOMAXPROCS 384 (go 1.24.4)
@@ -52,7 +54,8 @@ cores simultaneously with the only likely contention being memory contention and
 
 The t4g.2xlarge is pretty bad-ass Graviton - 8 real cores that an burst up for 9 hours.  You an get a lot done on that!  $200/month.
 The rci.32xlarge with 128 virtual cores (but really only 64 real ones and 64 useless hyperthreaded ones) is Intel and costs a bit over $8.00 / hour.
-Go Graviton 3!
+
+Go Graviton 3!  And now ... go Graviton 4!
 
 The Intel N4120 is in a $250 Lenovo 2-in-1 laptop.  That level of performance is a bit shocking for such a cheap system.
 
